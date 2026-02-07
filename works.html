@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works | FrostDev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000;
+            --fg: #fff;
+            --border: #222;
+            --accent: #fff;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            max-width: 1000px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        h1 { font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 800; letter-spacing: -3px; line-height: 1; }
+        
+        .back-link {
+            color: var(--fg);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 800;
+            opacity: 0.4;
+            transition: 0.3s;
+            letter-spacing: 2px;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 5px;
+        }
+        .back-link:hover { opacity: 1; border-color: #fff; }
+
+        .tabs {
+            max-width: 1000px;
+            margin: 0 auto 80px auto;
+            display: flex;
+            gap: 30px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--fg);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            opacity: 0.3;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active { opacity: 1; }
+        .tab-btn:hover { opacity: 1; }
+
+        .works-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+        }
+
+        .work-item {
+            display: none;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .work-item.show { display: grid; }
+        .work-item.active { opacity: 1; transform: translateY(0); }
+
+        .work-img, .code-preview {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: #0a0a0a;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .work-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) brightness(0.7);
+            transition: var(--transition);
+        }
+
+        .work-item:hover .work-img img { filter: grayscale(0) brightness(1); transform: scale(1.03); }
+
+        .code-preview {
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.75rem;
+            color: #888;
+            position: relative;
+            background: #050505;
+            overflow-y: auto;
+        }
+
+        .code-preview pre { white-space: pre-wrap; word-wrap: break-word; }
+        .code-keyword { color: #f92672; }
+        .code-func { color: #66d9ef; }
+        .code-string { color: #e6db74; }
+
+        .work-info h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px; }
+        .work-info p { color: #555; font-size: 1rem; line-height: 1.6; }
+        
+        .work-info::before {
+            content: "PROJECT / " attr(data-index);
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .more-indicator {
+            display: none;
+            text-align: center;
+            padding: 60px 0;
+            font-size: clamp(1rem, 5vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            opacity: 0.2;
+            text-transform: uppercase;
+            border-top: 1px solid var(--border);
+        }
+
+        .more-indicator.show { display: block; }
+
+        @media (max-width: 768px) {
+            .work-item.show { grid-template-columns: 1fr; gap: 30px; }
+            header { flex-direction: column; align-items: flex-start; gap: 30px; }
+            .tabs { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SELECTED<br>WORKS</h1>
+        <a href="index.html" class="back-link">BACK TO HOME</a>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterWorks('web')">Web Development</button>
+        <button class="tab-btn" onclick="filterWorks('roblox')">Roblox Studio</button>
+    </div>
+
+    <div class="works-container" id="container">
+        
+        <article class="work-item web reveal show">
+            <div class="work-img"><img src="VANTABLACK.png" alt="Vantablack"></div>
+            <div class="work-info" data-index="01">
+                <h2>VANTABLACK</h2>
+                <p>High-end digital agency interface with aggressive minimalism.</p>
+            </div>
+        </article>
+
+        <article class="work-item web reveal show">
+            <div class="work-img"><img src="VPN.png" alt="Nexus VPN"></div>
+            <div class="work-info" data-index="02">
+                <h2>Nexus VPN</h2>
+                <p>Sleek cybersecurity landing page with glassmorphism.</p>
+            </div>
+        </article>
+
+        <article class="work-item web reveal show">
+            <div class="work-img"><img src="SYST.png" alt="VPN Protocol"></div>
+            <div class="work-info" data-index="03">
+                <h2>VPN Protocol</h2>
+                <p>Technical architecture visualization and protocol management.</p>
+            </div>
+        </article>
+
+        <article class="work-item web reveal show">
+            <div class="work-img"><img src="STREET.png" alt="VoidProject"></div>
+            <div class="work-info" data-index="04">
+                <h2>VoidProject</h2>
+                <p>E-commerce experience for an underground streetwear label.</p>
+            </div>
+        </article>
+
+        <article class="work-item web reveal show">
+            <div class="work-img"><img src="PURE.png" alt="Creative Agency"></div>
+            <div class="work-info" data-index="05">
+                <h2>Creative Agency</h2>
+                <p>Swiss-style brutalist landing page for design studios.</p>
+            </div>
+        </article>
+
+        <article class="work-item web reveal show">
+            <div class="work-img"><img src="OWS.png" alt="Personal Brand"></div>
+            <div class="work-info" data-index="06">
+                <h2>Digital Identity</h2>
+                <p>Personal branding system for creative directors.</p>
+            </div>
+        </article>
+
+        <article class="work-item web reveal show">
+            <div class="work-img"><img src="FLUID.png" alt="Fluid System"></div>
+            <div class="work-info" data-index="07">
+                <h2>FLUID_SYSTEM</h2>
+                <p>Modern SaaS bento-grid showcase with soft aesthetics.</p>
+            </div>
+        </article>
+
+        <article class="work-item roblox reveal">
+            <div class="code-preview">
+<pre>
+<span class="code-keyword">local</span> Inventory = {}
+<span class="code-keyword">function</span> Inventory.<span class="code-func">AddItem</span>(player, itemID)
+    <span class="code-keyword">local</span> slot = <span class="code-func">findEmptySlot</span>(player)
+    <span class="code-keyword">if</span> slot <span class="code-keyword">then</span>
+        slot.Value = itemID
+        <span class="code-func">updateUI</span>(player)
+    <span class="code-keyword">end</span>
+<span class="code-keyword">end</span>
+</pre>
+            </div>
+            <div class="work-info" data-index="08">
+                <h2>Inventory System</h2>
+                <p>Dynamic slot-based inventory with server-side validation.</p>
+            </div>
+        </article>
+
+        <article class="work-item roblox reveal">
+            <div class="code-preview">
+<pre>
+<span class="code-keyword">local</span> Shop = {}
+<span class="code-keyword">function</span> Shop.<span class="code-func">Purchase</span>(player, itemName, price)
+    <span class="code-keyword">if</span> player.leaderstats.Coins.Value >= price <span class="code-keyword">then</span>
+        player.leaderstats.Coins.Value -= price
+        <span class="code-func">grantItem</span>(player, itemName)
+    <span class="code-keyword">end</span>
+<span class="code-keyword">end</span>
+</pre>
+            </div>
+            <div class="work-info" data-index="09">
+                <h2>Shop Framework</h2>
+                <p>Modular currency transaction system for in-game economies.</p>
+            </div>
+        </article>
+
+        <article class="work-item roblox reveal">
+            <div class="code-preview">
+<pre>
+<span class="code-keyword">local</span> Bullet = Instance.<span class="code-func">new</span>(<span class="code-string">"Part"</span>)
+Bullet.Velocity = direction * bulletSpeed
+Bullet.Touched:<span class="code-func">Connect</span>(<span class="code-keyword">function</span>(hit)
+    <span class="code-keyword">if</span> hit.Parent:<span class="code-func">FindFirstChild</span>(<span class="code-string">"Humanoid"</span>) <span class="code-keyword">then</span>
+        hit.Parent.Humanoid:<span class="code-func">TakeDamage</span>(10)
+    <span class="code-keyword">end</span>
+<span class="code-keyword">end</span>)
+</pre>
+            </div>
+            <div class="work-info" data-index="10">
+                <h2>Projectile Physics</h2>
+                <p>Physics-based projectile handling with collision detection.</p>
+            </div>
+        </article>
+
+        <article class="work-item roblox reveal">
+            <div class="code-preview">
+<pre>
+<span class="code-keyword">local</span> UI = script.Parent
+UI.MouseEnter:<span class="code-func">Connect</span>(<span class="code-keyword">function</span>()
+    UI:<span class="code-func">TweenSize</span>(UDim2.<span class="code-func">new</span>(1.1, 0, 1.1, 0), <span class="code-string">"Out"</span>, <span class="code-string">"Quad"</span>, 0.2)
+<span class="code-keyword">end</span>)
+UI.MouseLeave:<span class="code-func">Connect</span>(<span class="code-keyword">function</span>()
+    UI:<span class="code-func">TweenSize</span>(UDim2.<span class="code-func">new</span>(1, 0, 1, 0), <span class="code-string">"Out"</span>, <span class="code-string">"Quad"</span>, 0.2)
+<span class="code-keyword">end</span>)
+</pre>
+            </div>
+            <div class="work-info" data-index="11">
+                <h2>UX Interface</h2>
+                <p>Reactive UI components with smooth procedural animations.</p>
+            </div>
+        </article>
+
+        <div id="web-more" class="more-indicator show">AND ABOUT 21 MORE SITES</div>
+        <div id="roblox-more" class="more-indicator">AND ABOUT 83 MORE SCRIPTS</div>
+
+    </div>
+
+    <script>
+        function filterWorks(category) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase().includes(category)) btn.classList.add('active');
+            });
+            const items = document.querySelectorAll('.work-item');
+            items.forEach(item => {
+                item.classList.remove('show', 'active');
+                if (item.classList.contains(category)) {
+                    item.style.display = 'grid';
+                    setTimeout(() => item.classList.add('show', 'active'), 10);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            document.getElementById('web-more').classList.toggle('show', category === 'web');
+            document.getElementById('roblox-more').classList.toggle('show', category === 'roblox');
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
